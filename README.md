@@ -7,6 +7,7 @@
 [![Expo Router](https://img.shields.io/badge/Expo_Router-57-000020?style=flat-square&logo=expo&logoColor=white)](https://docs.expo.dev/router/introduction/)
 [![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?style=flat-square&logo=supabase&logoColor=black)](https://supabase.com/)
 [![E2E Tests](https://img.shields.io/badge/E2E-Maestro_Suites-2563EB?style=flat-square)](./e2e)
+[![CI](https://github.com/HaiderSalim/AtlasLens/actions/workflows/ci.yml/badge.svg)](https://github.com/HaiderSalim/AtlasLens/actions/workflows/ci.yml)
 
 AtlasLens evaluates international relocation feasibility across global cities by modeling monthly housing, groceries, utilities, transit, neighborhood safety indices, and multi-currency budgets into structured feasibility dossiers (`Comfortable`, `Tight`, or `Unrealistic`).
 

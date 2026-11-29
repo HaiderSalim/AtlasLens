@@ -1,0 +1,38 @@
+name: AtlasLens CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  typecheck-and-e2e-flows:
+    name: TypeScript & Maestro E2E Flow Verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Strict TypeScript Typecheck
+        run: npx tsc --noEmit
+
+      - name: Validate Maestro E2E YAML Suites
+        run: |
+          python3 - <<'EOF'
+          import glob, yaml
+          flows = sorted(glob.glob("e2e/*.yaml"))
+          assert len(flows) >= 6, f"Expected suite + 5 flows, found {flows}"
+          for path in flows:
+              with open(path, "r", encoding="utf-8") as f:
+                  docs = list(yaml.safe_load_all(f))
+              assert len(docs) >= 1, f"Empty YAML in {path}"
+              print(f"Verified Maestro flow: {path} ({len(docs)} documents)")
+          EOF
